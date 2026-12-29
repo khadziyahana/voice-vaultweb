@@ -1,0 +1,172 @@
+:root {
+    --bg-color: #f4f7fb;
+    --card-bg: #ffffff;
+    --text-color: #1a202c;
+    --primary-color: #2563eb;
+    --primary-hover: #1d4ed8;
+    --secondary-color: #475569;
+    --danger-color: #dc2626;
+    --border-color: #cbd5e1;
+    --font-scale: 1rem;
+}
+
+/* Mode Kontras Tinggi untuk Low Vision */
+body.high-contrast {
+    --bg-color: #000000;
+    --card-bg: #121212;
+    --text-color: #ffff00; /* Teks kuning terang di atas hitam */
+    --primary-color: #00ff00;
+    --primary-hover: #00cc00;
+    --secondary-color: #ffffff;
+    --danger-color: #ff4444;
+    --border-color: #ffff00;
+}
+
+body.large-text {
+    --font-scale: 1.25rem;
+}
+
+* {
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-size: var(--font-scale);
+    margin: 0;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    transition: all 0.2s ease;
+}
+
+.container {
+    width: 100%;
+    max-width: 600px;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 24px;
+}
+
+.a11y-controls {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    margin-top: 12px;
+    flex-wrap: wrap;
+}
+
+.card {
+    background-color: var(--card-bg);
+    border: 2px solid var(--border-color);
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+.hidden {
+    display: none;
+}
+
+/* Ukuran input & tombol besar untuk aksesibilitas motorik */
+input, textarea {
+    width: 100%;
+    padding: 14px;
+    margin: 8px 0 16px 0;
+    font-size: 1.1em;
+    border: 2px solid var(--border-color);
+    border-radius: 10px;
+    background-color: var(--card-bg);
+    color: var(--text-color);
+}
+
+input:focus, textarea:focus, button:focus {
+    outline: 4px solid #f59e0b; /* Fokus jelas untuk navigasi keyboard */
+    outline-offset: 2px;
+}
+
+#pinInput {
+    text-align: center;
+    font-size: 1.8em;
+    letter-spacing: 12px;
+    font-weight: bold;
+}
+
+button {
+    cursor: pointer;
+    padding: 14px 20px;
+    font-size: 1.05em;
+    font-weight: bold;
+    border: none;
+    border-radius: 10px;
+    min-height: 52px; /* Standar aksesibilitas sentuh */
+}
+
+.btn-primary {
+    background-color: var(--primary-color);
+    color: #000000;
+}
+
+body:not(.high-contrast) .btn-primary {
+    color: #ffffff;
+}
+
+.btn-secondary, .btn-a11y {
+    background-color: var(--secondary-color);
+    color: #ffffff;
+}
+
+body.high-contrast .btn-secondary,
+body.high-contrast .btn-a11y {
+    color: #000000;
+}
+
+.btn-danger {
+    background-color: var(--danger-color);
+    color: #ffffff;
+}
+
+.button-group {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.vault-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.note-item {
+    border: 2px solid var(--border-color);
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 12px;
+}
+
+.note-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.status-msg {
+    font-weight: bold;
+    margin-top: 12px;
+    text-align: center;
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0,0,0,0);
+}
