@@ -16,7 +16,7 @@ Aplikasi web aksesibel yang dirancang untuk membantu penyandang disabilitas peng
 * **JavaScript** (Web Speech API `SpeechSynthesis` & `LocalStorage`)
 
 ## 🔗 Demo Langsung
-Coba aplikasinya langsung di sini: [https://github.io](https://github.io)
+Coba aplikasinya langsung di sini: https://khadziyahana.github.io/voice-vaultweb/
 
 ---
 *Dibuat oleh pelajar kelas 10 MAN 1 Pekanbaru sebagai proyek portofolio teknologi aksesibilitas.*
