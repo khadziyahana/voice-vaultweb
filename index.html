@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VoiceVault - Kapsul Catatan Aksesibel</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="container" role="main">
+        <header>
+            <h1>🎙️ VoiceVault</h1>
+            <p class="subtitle">Kapsul Catatan & Pengingat Ramah Disabilitas</p>
+            
+            <!-- Fitur Aksesibilitas: Mode Kontras Tinggi & Ukuran Teks -->
+            <div class="a11y-controls" role="region" aria-label="Pengaturan Tampilan Aksesibilitas">
+                <button id="toggleContrast" class="btn-a11y" aria-pressed="false">
+                    🌓 Mode Kontras Tinggi
+                </button>
+                <button id="toggleFont" class="btn-a11y" aria-pressed="false">
+                    🔍 Perbesar Teks
+                </button>
+            </div>
+        </header>
+
+        <!-- LAYAR 1: KUNCI PIN (Terinspirasi dari proyek web gift-mu) -->
+        <section id="lockScreen" class="card" aria-labelledby="lockTitle">
+            <h2 id="lockTitle">🔒 Buka Brankas Catatan</h2>
+            <p>Masukkan 4 digit PIN Anda (Default latihan: <strong>1234</strong>)</p>
+            
+            <label for="pinInput" class="sr-only">Masukkan 4 digit PIN</label>
+            <input 
+                type="password" 
+                id="pinInput" 
+                maxlength="4" 
+                inputmode="numeric" 
+                placeholder="••••" 
+                aria-describedby="pinStatus"
+            >
+            
+            <div class="button-group">
+                <button id="unlockBtn" class="btn-primary">Buka Brankas</button>
+                <button id="speakHintBtn" class="btn-secondary">🔊 Dengarkan Petunjuk</button>
+            </div>
+            <p id="pinStatus" class="status-msg" role="alert" aria-live="polite"></p>
+        </section>
+
+        <!-- LAYAR 2: ISI KAPSUL CATATAN (Muncul setelah PIN benar) -->
+        <section id="vaultScreen" class="card hidden" aria-labelledby="vaultTitle">
+            <div class="vault-header">
+                <h2 id="vaultTitle">📂 Catatan Pribadi Anda</h2>
+                <button id="lockBtn" class="btn-danger">🔒 Kunci Kembali</button>
+            </div>
+
+            <div class="input-area">
+                <label for="noteTitle">Judul Pengingat / Obat / Jadwal:</label>
+                <input type="text" id="noteTitle" placeholder="Contoh: Jadwal Minum Obat Pagi">
+
+                <label for="noteContent">Isi Pesan (Akan dibacakan dengan suara):</label>
+                <textarea id="noteContent" rows="4" placeholder="Tulis pesan penting untuk diri Anda..."></textarea>
+
+                <button id="saveNoteBtn" class="btn-primary">💾 Simpan ke Kapsul</button>
+            </div>
+
+            <hr>
+
+            <h3>Daftar Kapsul Tersimpan</h3>
+            <div id="notesList" class="notes-list" aria-live="polite">
+                <!-- Daftar catatan akan muncul di sini -->
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
